@@ -6,6 +6,10 @@ A comprehensive 3GPP telecommunications skill that turns Claude into a senior te
   <img src="3killpp.jpeg" alt="3GPP Expert Skill" width="300">
 </p>
 
+<p align="center">
+  <a href="https://lugasia.github.io/3gpp-skill/"><b>Live page &rarr;</b></a>
+</p>
+
 ## What It Does
 
 This skill gives Claude deep, standards-grounded expertise across the full 3GPP ecosystem:
@@ -64,6 +68,7 @@ Copy the `3gpp-expert/` folder (containing `SKILL.md` and `references/`) into yo
 | `references/phy-layer.md` | **NEW** — PHY layer deep-dive: synchronization signals per RAT (PSS/SSS sequences), physical channels, reference signals, RACH preambles, channel mapping |
 | `references/working-groups.md` | **NEW** — Full RAN/SA/CT Working Group structure with owned specs and typical topics |
 | `3gpp-expert.skill` | Pre-packaged installable file |
+| `docs/index.html` | Landing page — coverage, the PHY facts the skill pins, install steps (served via GitHub Pages) |
 
 ## Coverage
 
