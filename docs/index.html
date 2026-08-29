@@ -267,7 +267,8 @@ footer{border-top:1px solid var(--line); padding:30px 0 46px; color:var(--slate)
           <button class="send" id="send">Ask</button>
         </div>
         <div class="cta">
-          <a class="btn" href="https://github.com/lugasia/3gpp-skill/releases" target="_blank" rel="noopener">Get the skill</a>
+          <a class="btn" id="tryLive" href="https://claude.ai/code/artifact/49499f4d-3792-4d7a-8dbe-0fa696919ce8" target="_blank" rel="noopener">Try it live</a>
+          <a class="btn ghost" href="https://github.com/lugasia/3gpp-skill/releases" target="_blank" rel="noopener">Get the skill</a>
           <a class="btn ghost" href="https://github.com/lugasia/3gpp-skill" target="_blank" rel="noopener">View source</a>
         </div>
         <div class="disclose" id="disclose"></div>
@@ -546,12 +547,18 @@ async function ask(){
     state.textContent = "ready";
   }catch(err){
     const code = (err && err.code) || "error";
+    if(code === "not_granted"){
+      thread.removeChild(turn);
+      qEl.value = question; autosize();
+      goOffline("signin");
+      busy = false; sendBtn.disabled = false;
+      return;
+    }
     if(err && err.text){ aDiv.innerHTML = md(err.text); } else { aDiv.innerHTML = ""; }
     const box = document.createElement("div");
     box.className = "err";
     box.textContent =
       code === "rate_limited" ? "Rate limited — give it a minute and ask again." :
-      code === "not_granted"  ? "This view isn't allowed to ask Claude. Install the skill and ask in Claude directly." :
       code === "cancelled"    ? "Cancelled." :
       "Couldn't reach Claude for that one. Try again, or install the skill and ask directly.";
     aDiv.appendChild(box);
@@ -561,15 +568,23 @@ async function ask(){
   }
 }
 
+function goOffline(kind){
+  document.body.classList.add("offline");
+  document.querySelector(".demo-title").textContent = "What it answers";
+  disclose.innerHTML = "";
+  if(kind === "signin"){
+    state.textContent = "sign in to run";
+    document.getElementById("tryLive").style.display = "none";
+    note.textContent = "Running a question here needs a signed-in Claude account — each answer is billed to whoever asks it, not to the author. Sign in and reload, or install the skill and ask Claude directly.";
+  }else{
+    state.textContent = "try it live";
+    note.textContent = "This page is the static copy. Open the live one to ask your own questions — it answers on your Claude account, with this skill's instructions loaded. Or install the skill and ask Claude directly.";
+  }
+}
+
 showRefs([]);
 (async () => {
   try{ sample = await window.claude?.use?.("sample"); }catch(e){ sample = null; }
-  if(!sample){
-    document.body.classList.add("offline");
-    state.textContent = "install to run";
-    document.querySelector(".demo-title").textContent = "What it answers";
-    disclose.innerHTML = "";
-    note.textContent = "Install the skill, then put any of these to Claude — it triggers on its own, reads the reference file the question needs, and cites the specs it answers from.";
-  }
+  if(!sample) goOffline("static");
 })();
 </script>

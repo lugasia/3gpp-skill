@@ -7,7 +7,9 @@ A comprehensive 3GPP telecommunications skill that turns Claude into a senior te
 </p>
 
 <p align="center">
-  <a href="https://lugasia.github.io/3gpp-skill/"><b>Live page &rarr;</b></a>
+  <a href="https://claude.ai/code/artifact/49499f4d-3792-4d7a-8dbe-0fa696919ce8"><b>Try it live &rarr;</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://lugasia.github.io/3gpp-skill/">Landing page</a>
 </p>
 
 ## What It Does
